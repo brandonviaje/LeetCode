@@ -1,50 +1,40 @@
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
         """
-        start with word1 and word2, keep adding until one word runs out
+        we are given strs, and we have to merge both into one str
+        alternate each char, and if one str is longer add the remaining
 
-        check what word still has leftovers and add the rest to our result
+
+        approach: use ptrs to alternate characters in both strings, build our result str
+        if one index is out of bounds, fill in the rest
 
         abc
-          ^
+           ^
         pqr
-          ^
+           ^
 
-        "apbqcr"
-
-        ab
-          ^
-        pqrs
-          ^
-        
-        "apbqrs"
+        apbqcr
         """
 
-        idx_1 = 0
-        idx_2 = 0
-
+        ptr1,ptr2 = 0,0
         result = ""
 
-        while idx_1 < len(word1) and idx_2 < len(word2):
-            result += word1[idx_1]
-            result += word2[idx_2]
+        while ptr1 < len(word1) and ptr2 < len(word2):
+            result += word1[ptr1]
+            ptr1 += 1
 
-            # update ptr
-            idx_1 += 1
-            idx_2 += 1
+            result += word2[ptr2]
+            ptr2 += 1
 
-        
-        # add the leftover from both words
-        while idx_1 < len(word1):
-            result += word1[idx_1]
+        # fill in leftover chars
+        while ptr1 < len(word1):
+            result += word1[ptr1]
+            ptr1 += 1
 
-            # update ptr
-            idx_1 += 1
 
-        while idx_2 < len(word2):
-            result += word2[idx_2]
+        while ptr2 < len(word2):
+            result += word2[ptr2]
+            ptr2 += 1
 
-            # update ptr
-            idx_2 += 1
 
         return result
