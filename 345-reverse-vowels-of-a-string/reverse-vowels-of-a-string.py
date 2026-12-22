@@ -1,30 +1,33 @@
 class Solution:
     def reverseVowels(self, s: str) -> str:
-        #convert to list cause str immutable
-        s = list(s)
-        vowels = ['a','e','i','o','u']
+        """
+        given a Str we must reverse all the vowels in str
 
-        #initialize pointers
-        left = 0
-        right = len(s) - 1
+        we can use a hashmap to keep track of recently found vowels and index
+        then another pass after to reverse all of em
+        """
 
-        while left < right:
-            #if both pointers are on vowels swap em 
-            if s[left].lower() in vowels and s[right].lower() in vowels:
-                s[left],s[right] = s[right],s[left]
-                #move pointers
-                left += 1
-                right -= 1
+        vowels = {'a','e','i','o','u', 'A','E','I','O','U'}
+        idx_vowel = {}  
+        found_vowel = []
+        idx = []
+        result = ""
+
+        for i in range(len(s)):
+            if s[i] in vowels:
+                found_vowel.append(s[i])
+                idx_vowel[i] = s[i]
+
+        # add idx where vowels are found
+        for key,val in idx_vowel.items():
+            idx.append(key)
+
+        # build result str
+        for i in range(len(s)):
+            if idx and i == idx[0]:
+                result += found_vowel.pop()
+                del idx[0]
             else:
-                # this shifts the pointers until its on a vowel
-                while s[left].lower() not in vowels and left < right:
-                    left += 1
-
-                while s[right].lower() not in vowels and left < right:
-                    right -= 1
-           
-        
-
-        return "".join(s)
-
-        # T O(n) S O(n)
+                result += s[i]
+                
+        return result
