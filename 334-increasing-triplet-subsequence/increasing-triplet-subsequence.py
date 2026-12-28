@@ -1,54 +1,22 @@
 class Solution:
     def increasingTriplet(self, nums: list[int]) -> bool:
-
         """
-        [2,1,5,0,4,6] -> True
-         ^
-                 ^
-                   ^
+        need to find an increasing subsequence.
 
-        [5,4,3,2,1] -> False
+        keep track of the smallest num and second smallest.
 
-        brute force: try all possible combos O(n^3)
-
-        approach: have two pointers going towards the center. we have an extra pointer to check for the final num
-        if nums[l] < nums[r], we can search for a triplet that is nums[l]<=nums[mid]<=nums[r].
-        if its not, how can we traverse the array? we can either move left inwards or right ptr inwards. we can do a recursive implementation to explore both. we will need a base case tho
-
-         def check(l,r):
-            while l < r:
-                if nums[l] < nums[r]:
-                    mid = l + 1
-
-                    while mid < r:
-
-                        if nums[l] < nums[mid] < nums[r]:
-                            return True
-                      
-                        mid += 1
-                else:
-                    return check(l+1,r) or check(l,r-1)
-
-            return False
-
-        return check(0,len(nums)-1)
-
-
-        optimal: keep track of the running smallest and second smallest num.
-        - keep updating as we go through loop since if we find a smaller one later on, you can safely say there exists an increasing triplet subsequence as soon as u see a number bigger than the last updated first num and second num. even though that last updated first num is not one of the actual numbers of the increasing triplet subsequence
+        if we find a num greater than curr smallest and second smallest, we found an increasing subsequence.
+        even if we find a smaller first num, that still means our second num we were still able to find a smaller num so its still technically an increasing subsequence
         """
-        
-        smallest = second_smallest = float('inf')
+
+        num_1 = num_2 = float('inf')
 
         for n in nums:
-            # update smallest and second smallest
-            if n <= smallest:
-                smallest = n
-            elif n <= second_smallest:
-                second_smallest = n
-            else: # that means n > smallest and second smallest
+            if n <= num_1:
+                num_1 = n
+            elif n <= num_2:
+                num_2 = n
+            else:
                 return True
 
-        # we couldnt find an increasing subseq
         return False
-
