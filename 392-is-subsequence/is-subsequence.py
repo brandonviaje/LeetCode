@@ -1,23 +1,28 @@
 class Solution:
     def isSubsequence(self, s: str, t: str) -> bool:
-        
         """
-        abc
-           ^
-        ahbgdc
-             ^
+        determine if s is a subsequence of t
+
+        if len(t) < len(s), s cannot be a subsequence
+
+        have a ptr for s, iterate through t. if the curr idx of s[i] matches wit t[i], then increment idx of s
+        if our idx ptr ever == len(s), we were able to reach the end of s -> able to find a subsequence from t
         """
 
-        if not s:
+        if s == "":
             return True
 
-        p = 0
+        if len(t) < len(s):
+            return False
 
-        for c in t:
-            if c == s[p]:
-                p += 1
+        idx = 0
 
-            if p > len(s)-1:
+        for i in range(len(t)):
+
+            if idx >= len(s):
                 return True
-        # if p pointer is out of bounds/range then you were able to find a subsequence
-        return False
+
+            if t[i] == s[idx]:
+                idx += 1
+
+        return idx >= len(s)
