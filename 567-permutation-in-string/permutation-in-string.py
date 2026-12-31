@@ -4,19 +4,28 @@ class Solution:
         if len(s2) < len(s1):
             return False
 
-        # make static window
-        l,r = 0,0
+        # build initial freq map once
+        s1_count = Counter(s1)
+        window_count = Counter(s2[:len(s1)])
 
-        while r < len(s1):
-            r += 1
+        if s1_count == window_count:
+            return True
 
-        while r < len(s2):
-            # check if theres permutation in s2
-            if Counter(s1) == Counter(s2[l:r]):
+        l = 0
+
+        # slide window one char at a time 
+        for r in range(len(s1), len(s2)):
+            
+            window_count[s2[r]] += 1 # add new char on right
+            window_count[s2[l]] -= 1 # remove old char on left
+
+            # clean up zero counts so comparison is accurate
+            if window_count[s2[l]] == 0:
+                del window_count[s2[l]] 
+                
+            l += 1
+
+            if s1_count == window_count:
                 return True
 
-            # slide window
-            l += 1
-            r += 1
-
-        return Counter(s1) == Counter(s2[l:r])
+        return False
